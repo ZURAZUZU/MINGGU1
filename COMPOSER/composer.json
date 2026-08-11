@@ -1,0 +1,17 @@
+{
+    "name": "amin/belajar1",
+    "description": "Belajar OOP 1",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Amin\\Belajar1\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "ZURAZUZU",
+            "email": "smitelanjut@gmail.com"
+        }
+    ],
+    "require": {}
+}
