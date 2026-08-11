@@ -6,6 +6,6 @@ $manager = new Manager();
 $manager->name = "Budi";
 $manager->sayHello("Fatih");
 
-$vp = new vicePresident();
+$vp = new VicePresident();
 $vp->name = "Mamat";
 $vp->sayHello("Fatih");
