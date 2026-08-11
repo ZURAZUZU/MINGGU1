@@ -61,7 +61,7 @@ class Mahasiswa
                 ':jurusan_id' => $jurusan_id,
                 ':id' => $id
             ]);
-
+            
             return true;
         } catch (PDOException $e) {
             echo "Gagal mengubah data: " . $e->getMessage() . "\n";
