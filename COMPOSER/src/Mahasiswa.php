@@ -8,7 +8,7 @@ class Mahasiswa
 {
     private $koneksi;
 
-    public function __construct($koneksiDatabase)
+    public function __construct(PDO $koneksiDatabase)
     {
         $this->koneksi = $koneksiDatabase;
     }

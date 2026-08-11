@@ -31,23 +31,19 @@ class Aplikasi
                     $inputNim = trim(fgets(STDIN));
                     echo "Masukkan Id Jurusan [1] Kedokteran [2] Teknik Informatika: ";
                     $inputJurusan = trim(fgets(STDIN));
-                    if ($this->mahasiswa->tambahData($inputNama, $inputNim, $inputJurusan)){
+                    if ($this->mahasiswa->tambahData($inputNama, $inputNim, $inputJurusan)) {
                         echo "Data berhasil ditambahkan\n";
                     }
                     break;
                 case '2':
                     echo "\n--- Daftar Mahasiswa ---\n";
                     $dataMahasiswa = $this->mahasiswa->tampilkanSemuaData();
-                    foreach ($dataMahasiswa as $mhs) {
-                        echo "{$mhs['id']}. " . "{$mhs['nama']} | " . "{$mhs['nim']} | " . "{$mhs['nm_jurusan']}" . PHP_EOL;
-                    }
+                    $this->cetakDaftar($dataMahasiswa);
                     break;
                 case '3':
                     echo "\n--- Daftar Mahasiswa ---\n";
                     $dataMahasiswa = $this->mahasiswa->tampilkanSemuaData();
-                    foreach ($dataMahasiswa as $mhs) {
-                        echo "{$mhs['id']}. " . "{$mhs['nama']} | " . "{$mhs['nim']} | " . "{$mhs['nm_jurusan']}" . PHP_EOL;
-                    }
+                    $this->cetakDaftar($dataMahasiswa);
                     echo "Masukkan ID nama yang di-edit: ";
                     $id = trim(fgets(STDIN));
                     echo "Masukkan Nama: ";
@@ -63,19 +59,34 @@ class Aplikasi
                 case '4':
                     echo "\n--- Daftar Mahasiswa ---\n";
                     $dataMahasiswa = $this->mahasiswa->tampilkanSemuaData();
-                    foreach ($dataMahasiswa as $mhs) {
-                        echo "{$mhs['id']}. " . "{$mhs['nama']} | " . "{$mhs['nim']} | " . "{$mhs['nm_jurusan']}" . PHP_EOL;
-                    }
+                    $this->cetakDaftar($dataMahasiswa);
                     echo "Masukkan ID nama yang dihapus: ";
                     $id = trim(fgets(STDIN));
-                    if ($this->mahasiswa->hapusData($id)) {
-                        echo "Hapus mahasiswa berhasil\n";
+                    echo "Yakin ingin menghapus data ini [y/n]: ";
+                    $konfirmasi = strtolower(trim(fgets(STDIN)));
+                    if ($konfirmasi == "y") {
+                        if ($this->mahasiswa->hapusData($id)) {
+                            echo "Hapus mahasiswa berhasil\n";
+                        }
+                    }else {
+                        echo "Hapus dibatalkan\n";
                     }
                     break;
                 case '5':
                     echo "Sampai jumpa\n";
                     exit();
             }
+        }
+    }
+
+    private function cetakDaftar(array $dataMahasiswa): void
+    {
+        if (empty($dataMahasiswa)) {
+            echo "Tidak ada data yang ditemukan\n";
+            return;
+        }
+        foreach ($dataMahasiswa as $mhs) {
+            echo "{$mhs['id']}. " . "{$mhs['nama']} | " . "{$mhs['nim']} | " . "{$mhs['nm_jurusan']}" . PHP_EOL;
         }
     }
 }
